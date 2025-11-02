@@ -1,0 +1,35 @@
+# Core Framework Dependencies
+fastapi==0.104.1
+uvicorn==0.24.0
+streamlit==1.28.1
+python-dotenv==1.0.0
+
+# LangChain and Related Packages
+langgraph==0.0.19
+langchain==0.0.325
+langchain-community==0.0.10
+langchain-core==0.1.0
+langchain-google-genai==0.0.5
+langchain-text-splitters==0.0.1
+langchain-qdrant==0.0.2
+langchain-mcp-adapters==0.0.1
+langchain-experimental==0.0.43
+
+# Vector Store and Embeddings
+sentence-transformers==2.2.2
+qdrant-client==1.6.4
+
+# PDF Processing
+pypdf==3.17.1
+
+# HTTP and API Tools
+requests==2.31.0
+httpx==0.25.1
+aiohttp==3.9.0
+
+# Utility Packages
+pydantic==2.5.1
+numpy==1.26.2
+python-multipart==0.0.6
+typing-extensions==4.8.0
+async-timeout==4.0.3
