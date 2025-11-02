@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  mcp-server:
+    build: .
+    command: python mcp_server.py
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      - ./:/app
+      - qdrant_data:/app/qdrant_db
+    networks:
+      - math_network
+
+  fastapi-server:
+    build: .
+    command: uvicorn fastapi_app:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      - ./:/app
+      - qdrant_data:/app/qdrant_db
+    depends_on:
+      - mcp-server
+    networks:
+      - math_network
+
+  streamlit-ui:
+    build: .
+    command: streamlit run streamlit_app.py
+    ports:
+      - "8501:8501"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      - ./:/app
+    depends_on:
+      - fastapi-server
+    networks:
+      - math_network
+
+volumes:
+  qdrant_data:
+
+networks:
+  math_network:
+    driver: bridge
